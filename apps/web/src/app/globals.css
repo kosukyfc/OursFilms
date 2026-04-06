@@ -1,0 +1,305 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 8%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 357 100% 47%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 9%;
+    --muted-foreground: 0 0% 50%;
+    --accent: 0 0% 18%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 357 100% 47%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 357 100% 47%;
+    --radius: 0.375rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-netflix-black text-white antialiased;
+    font-family: 'Netflix Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+  html {
+  }
+}
+
+/* Netflix-style scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #808080;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}
+
+/* Shimmer skeleton */
+.skeleton {
+  @apply bg-netflix-dark-gray relative overflow-hidden;
+}
+.skeleton::after {
+  content: '';
+  @apply absolute inset-0 bg-shimmer bg-[length:200%_100%] animate-shimmer;
+}
+
+/* Hide scrollbar but keep scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Video player */
+.player-container {
+  @apply relative bg-black w-full;
+}
+.player-container video {
+  @apply w-full h-full object-contain;
+}
+
+/* Focus mode */
+.focus-mode {
+  cursor: none;
+}
+.focus-mode * {
+  user-select: none;
+}
+
+/* Carousel */
+.carousel-item {
+  @apply transition-transform duration-300 ease-out;
+}
+.carousel-item:hover {
+  @apply z-10;
+}
+
+/* Netflix gradient overlays */
+.hero-gradient {
+  background: linear-gradient(
+    to right,
+    rgba(20, 20, 20, 0.9) 0%,
+    rgba(20, 20, 20, 0.6) 50%,
+    transparent 100%
+  );
+}
+.bottom-gradient {
+  background: linear-gradient(to top, rgba(20, 20, 20, 1) 0%, transparent 100%);
+}
+.top-gradient {
+  background: linear-gradient(to bottom, rgba(20, 20, 20, 0.8) 0%, transparent 100%);
+}
+
+/* ─── SectionMovies — cópia fiel do leovargasdev/netflix-clone ─────────────── */
+
+.section-movies {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 40px 0;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8px;
+  z-index: 7;
+}
+
+/* Arrow buttons — hidden by default, visible when row is hovered */
+.section-btn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 0;
+  height: 100%;
+  z-index: 6;
+  background: rgba(20, 20, 20, 0.8);
+  border: 0;
+  cursor: pointer;
+  visibility: hidden;
+  color: #fff;
+  transition: background 0.2s;
+}
+.section-btn:hover {
+  background: rgba(20, 20, 20, 0.95);
+}
+.section-btn:hover svg {
+  width: 45px;
+  height: 45px;
+}
+.section-btn-left  { left: 0; }
+.section-btn-right { right: 0; }
+
+.section-movies:hover .section-btn {
+  visibility: visible;
+}
+
+/* Content strip */
+.section-content {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  transition: margin-left 1s;
+}
+
+/* ─── Movie card (Movie + MovieCard from original) ──────────────────────────── */
+
+.movie-item {
+  position: relative;
+  width: 200px;
+  cursor: pointer;
+}
+
+/* Poster image */
+.movie-poster img,
+.movie-poster > div > img {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  transform: scale(0.9);
+  transition: all ease 0.6s;
+}
+
+/* Info overlay — hidden by default */
+.movie-card {
+  position: absolute;
+  top: 15px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  opacity: 0;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 90%;
+  height: 270px;
+  background: rgba(26, 26, 26, 0.98);
+  transition: all ease 0.6s;
+}
+
+.movie-card strong {
+  font-size: 1.5rem;
+  text-align: center;
+  margin-bottom: 5px;
+  color: #fff;
+}
+
+.movie-card p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #d4d4d8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Hover state — poster slides left, card slides in from right */
+.movie-item:hover .movie-card {
+  top: 0;
+  left: 10px;
+  z-index: 10;
+  width: 400px;
+  height: 300px;
+  transform: scale(1) translateX(90px);
+  opacity: 1;
+  border-radius: 0 8px 8px 0;
+}
+
+.movie-item:hover .movie-poster {
+  border-radius: 8px 0 0 8px;
+  transform: scale(1) translateX(-100px);
+  transition: all ease 0.6s;
+}
+
+/* Controls row inside card */
+.movie-card-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.movie-play-btn {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  color: #000;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  height: 44px;
+  padding: 0 20px;
+  border: 0;
+  transition: all 0.3s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.movie-play-btn:hover {
+  background: #E50914;
+  color: #fff;
+}
+
+.movie-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  height: 44px;
+  width: 44px;
+  border-radius: 22px;
+  border: 1px solid #fff;
+  background: rgba(20, 20, 20, 0.6);
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.movie-icon-btn:hover {
+  opacity: 1;
+}
+
+/* Mobile — disable hover card, no translateX */
+@media (max-width: 768px) {
+  .section-movies {
+    padding: 10px 20px 0;
+  }
+  .movie-card {
+    display: none;
+  }
+  .movie-item:hover .movie-poster {
+    transform: none;
+    border-radius: 0;
+  }
+}
